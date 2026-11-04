@@ -106,7 +106,7 @@ body {
     transition: background 0.2s;                                                                                     
 }                                                                                                                    
                                                                                                                         
--primary:hover {                                                                                                 
+.btn-primary:hover {                                                                                                 
     background: #dc2626;                                                                                             
 }                                                                                                                    
                                                                                                                         
@@ -127,3 +127,37 @@ body {
     color: #94a3b8;                                                                                                  
     font-size: 0.875rem;                                                                                             
 }                                
+
+.data-table {                                                                                                        
+    width: 100%;                                                                                                     
+    border-collapse: collapse;                                                                                       
+    margin-top: 1rem;                                                                                                
+}                                                                                                                    
+                                                                                                                        
+.data-table th,                                                                                                      
+.data-table td {                                                                                                     
+    padding: 0.75rem 1rem;                                                                                           
+    text-align: left;                                                                                                
+    border-bottom: 1px solid #e2e8f0;                                                                                
+}                                                                                                                    
+                                                                                                                        
+.data-table th {                                                                                                     
+    background: #f1f5f9;                                                                                             
+    font-weight: 600;                                                                                                
+    color: #475569;                                                                                                  
+}                                                                                                                    
+                                                                                                                        
+.data-table tr:hover {                                                                                               
+    background: #f8fafc;                                                                                             
+}                                                                                                                    
+                                                                                                                        
+.filename-badge {                                                                                                    
+    display: inline-block;                                                                                           
+    background: #f1f5f9;                                                                                             
+    border: 1px solid #cbd5e1;                                                                                       
+    padding: 0.2rem 0.5rem;                                                                                          
+    border-radius: 4px;                                                                                              
+    font-family: monospace;                                                                                          
+    font-size: 0.8rem;                                                                                               
+    color: #334155;                                                                                                  
+}                    

@@ -35,7 +35,21 @@ class FeedbackController extends Controller
 
     public function showData()
     {
-        return view('pages.table');
+        $files = Storage::disk('local')->files('feedback');
+        $items = []
+
+        foreach($files as $file) {
+            if (pathinfo($file, PATHINFO_EXTENSION) === "json") {
+                $content = Storage::disk('local') ->get($file);
+                $data = json_decode($content, true);
+
+                if($data) {
+                    $data['_filename'] = basename($file);
+                    $items[] = $data
+                }
+            }
+        }
+        return view('pages.table', compact('items')); 
     }
 }
 
