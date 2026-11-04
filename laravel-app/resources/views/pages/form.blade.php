@@ -13,7 +13,7 @@
     </div>
     @endif
 
-    <form action="{{ route('form.store') }}" method="POST">
+    <form action="/form" method="POST">
         @csrf 
 
         <div class="form-group">                                                                                     
