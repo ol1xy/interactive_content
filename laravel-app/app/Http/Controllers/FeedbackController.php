@@ -23,7 +23,14 @@ class FeedbackController extends Controller
             'name' => ['required', 'string', 'min:2', 'max:49'],
             'email' => ['required', 'email'],
             'message' => ['required', 'string', 'min:5', 'max:1000'] 
-        ]);
+        ], [
+            'name.required' => 'Пожалуйста, укажите ваше имя',
+            'name.min' => 'Имя должно содержать минимум 2 символа',
+            'email.required' => 'Введите адрес электронной почты',
+            'email.email' => 'Укажите корректный email (например, user@mail.ru)',
+            'message.required' => 'Напишите текст сообщения',
+            'message.min' => 'Сообщение слишком короткое (минимум 5 символов)',                                         
+    ]);                          
 
         $validated['created_at'] = now()->toDateTimeString();
 
@@ -36,7 +43,7 @@ class FeedbackController extends Controller
     public function showData()
     {
         $files = Storage::disk('local')->files('feedback');
-        $items = []
+        $items = [];
 
         foreach($files as $file) {
             if (pathinfo($file, PATHINFO_EXTENSION) === "json") {
@@ -45,7 +52,7 @@ class FeedbackController extends Controller
 
                 if($data) {
                     $data['_filename'] = basename($file);
-                    $items[] = $data
+                    $items[] = $data;
                 }
             }
         }
