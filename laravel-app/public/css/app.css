@@ -86,7 +86,7 @@ body {
     border-color: #ef4444;                                                                                           
 }                                                                                                                    
                                                                                                                         
-m-error {                                                                                                        
+.form-error {                                                                                                        
     color: #ef4444;                                                                                                  
     font-size: 0.875rem;                                                                                             
     margin-top: 0.35rem;                                                                                             
