@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Models\Category;
+use App\Models\Tag;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -15,11 +17,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        Category::firstOrCreate(['slug' => 'bug'], ['name' => 'Ошибка']);
+        Category::firstOrCreate(['slug' => 'question'], ['name' => 'Вопрос']);
+        Category::firstOrCreate(['slug' => 'feature'], ['name' => 'Предложение']);
+        Tag::firstOrCreate(['name' => 'urgent']);
+        Tag::firstOrCreate(['name' => 'ui']);
+        Tag::firstOrCreate(['name' => 'backend']);
     }
 }
