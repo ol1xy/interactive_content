@@ -186,3 +186,155 @@ body {
 .table-link:hover {                                                                                                  
     text-decoration: underline;                                                                                      
 }                       
+
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.filter-link {
+    padding: 0.4rem 0.85rem;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.filter-link:hover,
+.filter-link.active {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.badge-urgent {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.badge-tag {
+    background: #dbeafe;
+    color: #1e40af;
+    margin-right: 0.25rem;
+}
+
+.badge-status {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* Чекбоксы в форме */
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.checkbox-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+/* Кнопки действий и таблица */
+.actions-cell {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.inline-form {
+    display: inline;
+}
+
+.btn-secondary {
+    display: inline-block;
+    background: #e2e8f0;
+    color: #1e293b;
+    border: none;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background: #cbd5e1;
+}
+
+.btn-danger {
+    display: inline-block;
+    background: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn-danger:hover {
+    background: #fecaca;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: #94a3b8;
+}
+
+.section-divider {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.detail-row {
+    margin-bottom: 0.85rem;
+    line-height: 1.5;
+}
+
+.detail-label {
+    font-weight: 600;
+    color: #475569;
+    margin-right: 0.4rem;
+}
+
+.note-list {
+    list-style: none;
+    margin: 1rem 0 1.5rem;
+}
+
+.note-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.6rem;
+}
+
+.note-meta {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin-top: 0.25rem;
+}

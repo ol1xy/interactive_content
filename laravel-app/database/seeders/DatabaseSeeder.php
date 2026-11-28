@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
         Category::firstOrCreate(['slug' => 'bug'], ['name' => 'Ошибка']);
         Category::firstOrCreate(['slug' => 'question'], ['name' => 'Вопрос']);
         Category::firstOrCreate(['slug' => 'feature'], ['name' => 'Предложение']);
-        Tag::firstOrCreate(['name' => 'urgent']);
+        Tag::firstOrCreate(['name' => 'mobile']);
         Tag::firstOrCreate(['name' => 'ui']);
         Tag::firstOrCreate(['name' => 'backend']);
     }
