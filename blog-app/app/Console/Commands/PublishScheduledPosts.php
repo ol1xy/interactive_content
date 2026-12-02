@@ -6,6 +6,7 @@ use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use App\Models\Post;
+use App\Events\PostPublished;
 
 #[Signature('posts:publish-scheduled')]
 #[Description('Publish scheduled blog posts whose time has arrived')]
@@ -25,6 +26,7 @@ class PublishScheduledPosts extends Command
 
         foreach ($posts as $post) {
             $post->update(['status' => Post::STATUS_PUBLISHED]);
+            PostPublished::dispatch($post, 'scheduler');
             $this->info("Опубликован пост #{$post->id}: {$post->title}");
         }
 

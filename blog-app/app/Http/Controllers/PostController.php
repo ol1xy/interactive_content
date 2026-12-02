@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\PostPublished;
 use App\Models\Post;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
@@ -50,12 +51,16 @@ class PostController extends Controller
         $validated = $this->validatePost($request);
         $publishData = $this->resolvePublishData($validated);
 
-        Post::create([
+        $post = Post::create([
             'title' => $validated['title'],
             'content' => $validated['content'],
             'status' => $publishData['status'],
             'published_at' => $publishData['published_at'],
         ]);
+
+        if ($post->isPublished()) {
+            PostPublished::dispatch($post, 'manual');
+        }
 
         return redirect()
             ->route('admin.posts.index')
@@ -69,6 +74,7 @@ class PostController extends Controller
 
     public function update(Request $request, Post $post): RedirectResponse
     {
+        $wasPublished = $post->isPublished();
         $validated = $this->validatePost($request);
         $publishData = $this->resolvePublishData($validated, $post);
 
@@ -79,6 +85,10 @@ class PostController extends Controller
             'published_at' => $publishData['published_at'],
         ]);
 
+        if (!$wasPublished && $post->isPublished()) {
+            PostPublished::dispatch($post, 'manual');
+        }
+
         return redirect()
             ->route('admin.posts.index')
             ->with('success', 'Пост обновлён!');
@@ -86,10 +96,16 @@ class PostController extends Controller
 
     public function publish(Post $post): RedirectResponse
     {
+        $wasPublished = $post->isPublished();
+
         $post->update([
             'status' => Post::STATUS_PUBLISHED,
             'published_at' => now(),
         ]);
+
+        if (!$wasPublished) {
+            PostPublished::dispatch($post, 'manual');
+        }
 
         return back()->with('success', "Пост «{$post->title}» опубликован!");
     }
