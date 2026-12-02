@@ -1,58 +1,68 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Блог на Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
 
-## About Laravel
+## Основные возможности
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+1. **Управление публикациями**
+   * Создание, просмотр, редактирование и удаление постов.
+   * Три состояния статьи:
+     * **Черновик** — скрыт от читателей, виден только в панели управления.
+     * **Запланирован** — ждёт наступления указанной даты и времени публикации.
+     * **Опубликован** — доступен в общей ленте и открыт для комментирования.
+   * Быстрая публикация и снятие с публикации одной кнопкой из списка постов.
+   * Попытка открыть черновик или отложенный пост по прямой ссылке возвращает ошибку `404`.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+2. **Автоматическая публикация по времени**
+   * Реализована консольная команда `posts:publish-scheduled` ([app/Console/Commands/PublishScheduledPosts.php](app/Console/Commands/PublishScheduledPosts.php)).
+   * Команда находит все запланированные посты, у которых время публикации уже наступило (`published_at <= now()`), и переводит их в статус «Опубликован».
+   * В файле [routes/console.php](routes/console.php) команда поставлена в расписание с запуском каждую минуту.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+3. **Модерируемое комментирование**
+   * Форма комментариев отображается только у опубликованных постов.
+   * Каждый новый комментарий сохраняется со статусом «На проверке» и не показывается на сайте до одобрения.
+   * На странице модерации доступна фильтрация по статусам и действия: «Одобрить», «Отклонить», «Удалить».
 
-## Learning Laravel
+4. **Распределение логики через события**
+   * При публикации поста (как вручную из контроллера, так и автоматически из консольной команды) отправляется событие `PostPublished` с указанием источника (`manual` или `scheduler`).
+   * Слушатель `LogPostPublished` перехватывает это событие и записывает информацию о выходе статьи в журнал `storage/logs/laravel.log`.
+   * При отправке нового комментария срабатывает событие `CommentSubmitted`, а слушатель `NotifyModeratorOfNewComment` фиксирует уведомление для модератора в журнале.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Структура проекта
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+* `database/migrations/` — таблицы `posts` и `comments` (связь с каскадным удалением комментариев при удалении поста).
+* `app/Models/Post.php`, `app/Models/Comment.php` — модели таблиц, связи и готовые выборки (`published`, `readyToPublish`, `pending`, `approved`).
+* `app/Http/Controllers/PostController.php` — лента блога, страница поста и управление публикациями.
+* `app/Http/Controllers/CommentController.php` — сохранение комментариев и панель модерации.
+* `app/Console/Commands/PublishScheduledPosts.php` — консольная команда автопубликации.
+* `app/Events/` и `app/Listeners/` — события `PostPublished`, `CommentSubmitted` и их обработчики.
+* `routes/web.php`, `routes/console.php` — веб-маршруты и расписание консольных команд.
+* `resources/views/` и `public/css/app.css` — шаблоны страниц и стили.
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Локальный запуск (через Docker Compose)
+
+Из корневой папки репозитория:
 
 ```bash
-composer require laravel/boost --dev
+# Накатить таблицы в SQLite (если база ещё пустая)
+docker compose run --rm -w /app/blog-app composer php artisan migrate
 
-php artisan boost:install
+# Запустить сайт на http://localhost:8000
+docker compose run --rm -p 8000:8000 -w /app/blog-app composer php artisan serve --host=0.0.0.0 --port=8000
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Проверка отложенной публикации и расписания:
 
-## Contributing
+```bash
+# Разовый запуск команды автопубликации
+docker compose run --rm -w /app/blog-app composer php artisan posts:publish-scheduled
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# Постоянный планировщик в терминале (раз в минуту проверяет расписание)
+docker compose run --rm -w /app/blog-app composer php artisan schedule:work
 
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Просмотр списка событий и слушателей
+docker compose run --rm -w /app/blog-app composer php artisan event:list
+```
