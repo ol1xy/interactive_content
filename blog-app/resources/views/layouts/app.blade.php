@@ -17,6 +17,9 @@
                 <a href="{{ route('admin.posts.index') }}" class="{{ request()->routeIs('admin.posts.*') ? 'active' : '' }}">
                     Управление постами
                 </a>
+                <a href="{{ route('admin.comments.index') }}" class="{{ request()->routeIs('admin.comments.*') ? 'active' : '' }}">
+                    Модерация комментариев
+                </a>
             </nav>
         </div>
     </header>
