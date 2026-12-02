@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('posts', function (Blueprint $table) {
             $table->id();
+            $table->string('title');
+            $table->text('content');
+            $table->string('status')->default('draft')->index();
+            $table->timestamp('published_at')->nullable()->index();
             $table->timestamps();
         });
     }

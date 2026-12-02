@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('comments', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('post_id')->constrained()->cascadeOnDelete();
+            $table->string('author_name');
+            $table->text('body');
+            $table->string('status')->default('pending')->index();
             $table->timestamps();
         });
     }
