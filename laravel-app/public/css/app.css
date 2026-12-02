@@ -1,0 +1,340 @@
+* {                                                                                                                  
+    box-sizing: border-box;                                                                                          
+    margin: 0;                                                                                                       
+    padding: 0;                                                                                                      
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;                                  
+}                                                                                                                    
+                                                                                                                    
+body {                                                                                                               
+    background: #f8fafc;                                                                                             
+    color: #1e293b;                                                                                                  
+    min-height: 100vh;                                                                                               
+    display: flex;                                                                                                   
+    flex-direction: column;                                                                                          
+}                                                                                                                    
+                                                                                                                        
+.site-header {                                                                                                       
+    background: #ffffff;                                                                                             
+    border-bottom: 1px solid #e2e8f0;                                                                                
+    padding: 1rem 2rem;                                                                                              
+    display: flex;                                                                                                   
+    justify-content: space-between;                                                                                  
+    align-items: center;                                                                                             
+}                                                                                                                    
+                                                                                                                         
+.logo a {                                                                                                            
+    font-weight: 700;                                                                                                
+    font-size: 1.25rem;                                                                                              
+    text-decoration: none;                                                                                           
+    color: #ef4444;                                                                                                  
+}                                                                                                                    
+                                                                                                                        
+.nav-menu a {                                                                                                        
+    margin-left: 1.5rem;                                                                                             
+    text-decoration: none;                                                                                           
+    color: #475569;                                                                                                  
+    font-weight: 500;                                                                                                
+    transition: color 0.2s;                                                                                          
+}                                                                                                                    
+                                                                                                                        
+.nav-menu a:hover {                                                                                                  
+    color: #ef4444;                                                                                                  
+}                                                                                                                    
+                                                                                                                        
+.container {                                                                                                         
+    flex: 1;                                                                                                         
+    max-width: 900px;                                                                                                
+    width: 100%;                                                                                                     
+    margin: 2rem auto;                                                                                               
+    padding: 0 1rem;                                                                                                 
+}                                                                                                                    
+                                                                                                                        
+.card {                                                                                                              
+    background: #ffffff;                                                                                             
+    border: 1px solid #e2e8f0;                                                                                       
+    border-radius: 8px;                                                                                              
+    padding: 1.5rem;                                                                                                 
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);                                                                       
+}                                                                                                                    
+                                                                                                                        
+.card-form {                                                                                                         
+    max-width: 600px;                                                                                                
+    margin: 0 auto;                                                                                                  
+}                                                                                                                    
+                                                                                                                        
+.form-group {                                                                                                        
+    margin-bottom: 1.25rem;                                                                                          
+}                                                                                                                    
+                                                                                                                        
+.form-label {                                                                                                        
+    display: block;                                                                                                  
+    font-weight: 500;                                                                                                
+    margin-bottom: 0.5rem;                                                                                           
+}                                                                                                                    
+                                                                                                                        
+.form-control {                                                                                                      
+    width: 100%;                                                                                                     
+    padding: 0.65rem 0.75rem;                                                                                        
+    border: 1px solid #cbd5e1;                                                                                       
+    border-radius: 6px;                                                                                              
+    font-size: 1rem;                                                                                                 
+    outline: none;                                                                                                   
+    transition: border-color 0.2s;                                                                                   
+}                                                                                                                    
+                                                                                                                        
+.form-control:focus {                                                                                                
+    border-color: #ef4444;                                                                                           
+}                                                                                                                    
+                                                                                                                        
+.form-error {                                                                                                        
+    color: #ef4444;                                                                                                  
+    font-size: 0.875rem;                                                                                             
+    margin-top: 0.35rem;                                                                                             
+}                                                                                                                    
+                                                                                                                        
+.btn-primary {                                                                                                       
+    display: inline-block;                                                                                           
+    background: #ef4444;                                                                                             
+    color: #ffffff;                                                                                                  
+    border: none;                                                                                                    
+    padding: 0.75rem 1.5rem;                                                                                         
+    border-radius: 6px;                                                                                              
+    font-size: 1rem;                                                                                                 
+    font-weight: 600;                                                                                                
+    cursor: pointer;                                                                                                 
+    text-decoration: none;                                                                                           
+    transition: background 0.2s;                                                                                     
+}                                                                                                                    
+                                                                                                                        
+.btn-primary:hover {                                                                                                 
+    background: #dc2626;                                                                                             
+}                                                                                                                    
+                                                                                                                        
+.alert-success {                                                                                                     
+    background: #dcfce7;                                                                                             
+    border: 1px solid #86efac;                                                                                       
+    color: #166534;                                                                                                  
+    padding: 1rem;                                                                                                   
+    border-radius: 6px;                                                                                              
+    margin-bottom: 1.5rem;                                                                                           
+}                                                                                                                    
+                                                                                                                        
+.site-footer {                                                                                                       
+    background: #ffffff;                                                                                             
+    border-top: 1px solid #e2e8f0;                                                                                   
+    padding: 1.5rem;                                                                                                 
+    text-align: center;                                                                                              
+    color: #94a3b8;                                                                                                  
+    font-size: 0.875rem;                                                                                             
+}                                
+
+.data-table {                                                                                                        
+    width: 100%;                                                                                                     
+    border-collapse: collapse;                                                                                       
+    margin-top: 1rem;                                                                                                
+}                                                                                                                    
+                                                                                                                        
+.data-table th,                                                                                                      
+.data-table td {                                                                                                     
+    padding: 0.75rem 1rem;                                                                                           
+    text-align: left;                                                                                                
+    border-bottom: 1px solid #e2e8f0;                                                                                
+}                                                                                                                    
+                                                                                                                        
+.data-table th {                                                                                                     
+    background: #f1f5f9;                                                                                             
+    font-weight: 600;                                                                                                
+    color: #475569;                                                                                                  
+}                                                                                                                    
+                                                                                                                        
+.data-table tr:hover {                                                                                               
+    background: #f8fafc;                                                                                             
+}                                                                                                                    
+                                                                                                                        
+.filename-badge {                                                                                                    
+    display: inline-block;                                                                                           
+    background: #f1f5f9;                                                                                             
+    border: 1px solid #cbd5e1;                                                                                       
+    padding: 0.2rem 0.5rem;                                                                                          
+    border-radius: 4px;                                                                                              
+    font-family: monospace;                                                                                          
+    font-size: 0.8rem;                                                                                               
+    color: #334155;                                                                                                  
+}                    
+
+.table-header {                                                                                                      
+    display: flex;                                                                                                   
+    justify-content: space-between;                                                                                  
+    align-items: center;                                                                                             
+    margin-bottom: 1.5rem;                                                                                           
+}                                                                                                                    
+                                                                                                                        
+.btn-sm {                                                                                                            
+    padding: 0.5rem 1rem;                                                                                            
+    font-size: 0.875rem;                                                                                             
+}                                                                                                                    
+                                                                                                                        
+.empty-state-link {                                                                                                  
+    margin-top: 0.5rem;                                                                                              
+}                                                                                                                    
+                                                                                                                        
+.table-link {                                                                                                        
+    color: #2563eb;                                                                                                  
+    text-decoration: none;                                                                                           
+}                                                                                                                    
+                                                                                                                        
+.table-link:hover {                                                                                                  
+    text-decoration: underline;                                                                                      
+}                       
+
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.filter-link {
+    padding: 0.4rem 0.85rem;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #475569;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.filter-link:hover,
+.filter-link.active {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.badge-urgent {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.badge-tag {
+    background: #dbeafe;
+    color: #1e40af;
+    margin-right: 0.25rem;
+}
+
+.badge-status {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* Чекбоксы в форме */
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.checkbox-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+/* Кнопки действий и таблица */
+.actions-cell {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.inline-form {
+    display: inline;
+}
+
+.btn-secondary {
+    display: inline-block;
+    background: #e2e8f0;
+    color: #1e293b;
+    border: none;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background: #cbd5e1;
+}
+
+.btn-danger {
+    display: inline-block;
+    background: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn-danger:hover {
+    background: #fecaca;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: #94a3b8;
+}
+
+.section-divider {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.detail-row {
+    margin-bottom: 0.85rem;
+    line-height: 1.5;
+}
+
+.detail-label {
+    font-weight: 600;
+    color: #475569;
+    margin-right: 0.4rem;
+}
+
+.note-list {
+    list-style: none;
+    margin: 1rem 0 1.5rem;
+}
+
+.note-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.6rem;
+}
+
+.note-meta {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin-top: 0.25rem;
+}
