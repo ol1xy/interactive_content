@@ -250,7 +250,13 @@
 </div>
 @endverbatim
 
+@php
+    $basePath = rtrim(request()->getBaseUrl() ?: (parse_url(config('app.url'), PHP_URL_PATH) ?? ''), '/');
+@endphp
+<script>
+    window.NOTES_API_URL = @json($basePath . '/api/notes');
+</script>
 <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
-<script src="/js/notes.js"></script>
+<script src="{{ $basePath }}/js/notes.js"></script>
 </body>
 </html>

@@ -1,4 +1,5 @@
 const { createApp, ref, computed, onMounted } = Vue;
+const apiBaseUrl = window.NOTES_API_URL || '/api/notes';
 
 const emptyForm = () => ({
     title: '',
@@ -74,7 +75,7 @@ createApp({
             error.value = null;
 
             try {
-                const response = await fetch('/api/notes', {
+                const response = await fetch(apiBaseUrl, {
                     headers: { 'Accept': 'application/json' },
                 });
                 if (!response.ok) {
@@ -93,7 +94,7 @@ createApp({
             error.value = null;
 
             const isEditing = editingId.value !== null;
-            const url = isEditing ? `/api/notes/${editingId.value}` : '/api/notes';
+            const url = isEditing ? `${apiBaseUrl}/${editingId.value}` : apiBaseUrl;
             const method = isEditing ? 'PUT' : 'POST';
 
             try {
@@ -133,7 +134,7 @@ createApp({
             error.value = null;
 
             try {
-                const response = await fetch(`/api/notes/${id}`, {
+                const response = await fetch(`${apiBaseUrl}/${id}`, {
                     method: 'DELETE',
                     headers: { 'Accept': 'application/json' },
                 });
